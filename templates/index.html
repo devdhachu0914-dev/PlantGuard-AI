@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantGuard AI | Plant Disease Detection</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;  
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5faf6;
+            color: #1b2e1f;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #176b35;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #405347;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #16833c;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #eaf8ed 0%,
+                    #f8fcf9 55%,
+                    #dff3e4 100%
+                );
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #d8f3df;
+            color: #176b35;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.1;
+            color: #123b20;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #16833c;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #59685d;
+            margin-bottom: 30px;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background: #16833c;
+            color: white;
+            border: none;
+        }
+
+        .primary-btn:hover {
+            background: #0f642d;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #16833c;
+            border: 2px solid #16833c;
+        }
+
+        .secondary-btn:hover {
+            background: #eaf8ed;
+        }
+
+        /* ================= PLANT CARD ================= */
+
+        .hero-card {
+            width: 390px;
+            min-height: 400px;
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(24, 90, 45, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .plant-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h2 {
+            color: #176b35;
+            margin-bottom: 10px;
+        }
+
+        .hero-card p {
+            color: #68756c;
+            line-height: 1.6;
+        }
+
+        .ai-status {
+            margin-top: 25px;
+            padding: 10px 18px;
+            background: #e4f7e9;
+            color: #176b35;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* ================= DETECTION SECTION ================= */
+
+        .detection {
+            padding: 80px 8%;
+            text-align: center;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #123b20;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #68756c;
+            margin-bottom: 40px;
+        }
+
+        .upload-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 45px;
+            border: 2px dashed #8bc79b;
+            border-radius: 20px;
+            background: #f8fcf9;
+        }
+
+        .upload-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .upload-card h3 {
+            color: #176b35;
+            margin-bottom: 10px;
+        }
+
+        .upload-card p {
+            color: #69776d;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            background: #16833c;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .file-label:hover {
+            background: #0f642d;
+        }
+
+        #file-name {
+            margin-top: 15px;
+            color: #176b35;
+            font-weight: bold;
+        }
+
+        #preview {
+            display: none;
+            max-width: 250px;
+            max-height: 200px;
+            margin: 20px auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .predict-btn {
+            margin-top: 20px;
+            background: #176b35;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: #0f642d;
+            transform: translateY(-2px);
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .how-it-works {
+            padding: 80px 8%;
+            background: #f5faf6;
+            text-align: center;
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 45px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            margin: auto auto 15px;
+            border-radius: 50%;
+            background: #dff3e4;
+            color: #176b35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .step h3 {
+            color: #176b35;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #69776d;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            padding: 30px 8%;
+            background: #123b20;
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            color: #d6e7da;
+            margin: 6px 0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .detection,
+            .how-it-works {
+                padding: 55px 5%;
+            }
+
+            .upload-card {
+                padding: 30px 20px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            🌿 PlantGuard AI
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#detect">Detect Disease</a>
+            <a href="/camera">📷 Camera</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🤖 AI Powered Plant Health Detection
+            </div>
+
+            <h1>
+                Protect Your Plants With
+                <span>Artificial Intelligence</span>
+            </h1>
+
+            <p>
+                Upload a photo of a plant leaf and let our AI-powered
+                disease detection system identify possible plant diseases
+                quickly and accurately.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#detect" class="primary-btn">
+                    🌱 Detect Disease
+                </a>
+
+                <a href="/camera" class="secondary-btn">
+                    📷 Use Camera
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="plant-icon">
+                🌱
+            </div>
+
+            <h2>
+                Smart Plant Analysis
+            </h2>
+
+            <p>
+                AI technology helps identify common plant diseases
+                from leaf images.
+            </p>
+
+            <div class="ai-status">
+                ✓ AI System Ready
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DETECTION ================= -->
+
+    <section class="detection" id="detect">
+
+        <h2 class="section-title">
+            Detect Plant Disease
+        </h2>
+
+        <p class="section-description">
+            Upload a clear image of a plant leaf for AI analysis.
+        </p>
+
+
+        <div class="upload-card">
+
+            <div class="upload-icon">
+                📷
+            </div>
+
+            <h3>
+                Upload Your Plant Image
+            </h3>
+
+            <p>
+                Choose a clear JPG, JPEG or PNG image of the plant leaf.
+            </p>
+
+
+            <form
+                action="/predict"
+                method="POST"
+                enctype="multipart/form-data"
+                onsubmit="showLoading()"
+            >
+
+                <label for="image" class="file-label">
+                    📁 Choose Image
+                </label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                    required
+                    onchange="previewImage(event)"
+                >
+
+
+                <div id="file-name">
+                    No image selected
+                </div>
+
+
+                <img id="preview" alt="Selected plant image">
+
+
+                <br>
+
+
+                <button type="submit" class="predict-btn" id="predictButton">
+                    🔍 Analyze Plant
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="how-it-works" id="how-it-works">
+
+        <h2 class="section-title">
+            How It Works
+        </h2>
+
+        <p class="section-description">
+            Detecting plant diseases in four simple steps.
+        </p>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Upload
+                </h3>
+
+                <p>
+                    Upload a clear image of the plant leaf.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    Analyze
+                </h3>
+
+                <p>
+                    Our AI model processes the uploaded image.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Detect
+                </h3>
+
+                <p>
+                    The system identifies the most likely disease.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <h3>
+                    Result
+                </h3>
+
+                <p>
+                    View the prediction and confidence score.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            🌿 PlantGuard AI
+        </p>
+
+        <p>
+            Developed using Python • TensorFlow • Flask • OpenCV
+        </p>
+
+        <p>
+            AI-powered plant disease detection system
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function previewImage(event) {
+
+            const input = event.target;
+            const preview = document.getElementById("preview");
+            const fileName = document.getElementById("file-name");
+
+            if (input.files && input.files[0]) {
+
+                const file = input.files[0];
+
+                fileName.textContent = "Selected: " + file.name;
+
+                preview.src = URL.createObjectURL(file);
+
+                preview.style.display = "block";
+
+            }
+
+        }
+
+
+        function showLoading() {
+
+            const button = document.getElementById("predictButton");
+
+            button.innerHTML = "⏳ Analyzing...";
+
+            button.disabled = true;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
