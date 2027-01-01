@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,180 +10,181 @@
 
 <style>
 
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    margin:0;
-    min-height:100vh;
-    font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#0b3d20,#1b7a3a,#62c174);
-    color:white;
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0b3d20,#1b7a3a,#62c174);
+    color: white;
 }
 
-/* HEADER */
-
-.header{
-    text-align:center;
-    padding:25px 20px 10px;
+.header {
+    text-align: center;
+    padding: 25px 20px 10px;
 }
 
-.header h1{
-    margin:0;
-    font-size:34px;
+.header h1 {
+    margin: 0;
+    font-size: 34px;
 }
 
-.header p{
-    margin-top:8px;
-    color:#d8f5df;
-    font-size:16px;
+.header p {
+    margin-top: 8px;
+    color: #d8f5df;
+    font-size: 16px;
 }
 
-/* MAIN */
-
-.main{
-    width:95%;
-    max-width:1200px;
-    margin:20px auto 40px;
-    display:flex;
-    gap:25px;
-    align-items:stretch;
+.main {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto 40px;
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
 }
 
-/* CAMERA */
-
-.camera-card{
-    flex:2;
-    background:#ffffff;
-    padding:20px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+.camera-card {
+    flex: 2;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-.camera-title{
-    color:#1b5e20;
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:15px;
+.camera-title {
+    color: #1b5e20;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
-.live{
-    color:#d32f2f;
-    font-size:14px;
-    font-weight:bold;
-    float:right;
+.live {
+    color: #d32f2f;
+    font-size: 14px;
+    font-weight: bold;
+    float: right;
 }
 
-.camera-box{
-    width:100%;
-    background:#111;
-    border-radius:15px;
-    overflow:hidden;
-    border:4px solid #2e7d32;
+.camera-box {
+    width: 100%;
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 4px solid #2e7d32;
+    position: relative;
 }
 
-.camera-box img{
-    width:100%;
-    display:block;
+.camera-stage {
+    position: relative;
+    width: 100%;
+    line-height: 0;
 }
 
-/* INFORMATION */
-
-.info-card{
-    flex:1;
-    background:white;
-    color:#333;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+video {
+    width: 100%;
+    display: block;
 }
 
-.info-card h2{
-    color:#2e7d32;
-    margin-top:0;
+#overlayCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
-.status{
-    background:#e8f5e9;
-    border-left:6px solid #2e7d32;
-    padding:15px;
-    border-radius:10px;
-    margin:20px 0;
+#statusMessage {
+    color: #333;
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.5;
 }
 
-.status-title{
-    font-weight:bold;
-    color:#1b5e20;
+.info-card {
+    flex: 1;
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-.status p{
-    margin-bottom:0;
-    color:#555;
-    line-height:1.5;
+.info-card h2 {
+    color: #2e7d32;
+    margin-top: 0;
 }
 
-.tip{
-    background:#fff8e1;
-    border-left:6px solid #f9a825;
-    padding:15px;
-    border-radius:10px;
-    color:#555;
-    line-height:1.5;
+.status {
+    background: #e8f5e9;
+    border-left: 6px solid #2e7d32;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
 }
 
-/* BUTTON */
-
-.back-button{
-    display:inline-block;
-    margin-top:20px;
-    padding:13px 25px;
-    background:#2e7d32;
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
-    font-size:16px;
-    font-weight:bold;
-    transition:0.3s;
+.status-title {
+    font-weight: bold;
+    color: #1b5e20;
 }
 
-.back-button:hover{
-    background:#1b5e20;
-    transform:translateY(-2px);
+.status p {
+    margin-bottom: 0;
+    color: #555;
+    line-height: 1.5;
 }
 
-/* FOOTER */
-
-.footer{
-    text-align:center;
-    padding:15px;
-    color:#d8f5df;
-    font-size:14px;
+.tip {
+    background: #fff8e1;
+    border-left: 6px solid #f9a825;
+    padding: 15px;
+    border-radius: 10px;
+    color: #555;
+    line-height: 1.5;
 }
 
-/* RESPONSIVE */
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 25px;
+    background: #2e7d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
 
-@media(max-width:850px){
+.back-button:hover {
+    background: #1b5e20;
+}
 
-    .main{
-        flex-direction:column;
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #d8f5df;
+    font-size: 14px;
+}
+
+@media(max-width:850px) {
+
+    .main {
+        flex-direction: column;
     }
 
-    .header h1{
-        font-size:26px;
+    .header h1 {
+        font-size: 26px;
     }
 
 }
 
 </style>
-
 </head>
 
-
 <body>
-
-
-<!-- HEADER -->
 
 <div class="header">
 
@@ -196,12 +197,7 @@ body{
 </div>
 
 
-<!-- MAIN -->
-
 <div class="main">
-
-
-    <!-- CAMERA CARD -->
 
     <div class="camera-card">
 
@@ -209,19 +205,25 @@ body{
 
             📷 Live Camera
 
-            <span class="live">
-                🔴 LIVE
-            </span>
+            <span class="live">🔴 LIVE</span>
 
         </div>
-
 
         <div class="camera-box">
 
-            <img src="{{ url_for('video') }}">
+            <div class="camera-stage">
+
+                <video id="video" autoplay playsinline muted></video>
+
+                <canvas id="overlayCanvas"></canvas>
+
+            </div>
 
         </div>
 
+        <p id="statusMessage">
+            Starting camera...
+        </p>
 
         <a href="/" class="back-button">
             🏠 Back to Home
@@ -230,37 +232,31 @@ body{
     </div>
 
 
-
-    <!-- INFORMATION CARD -->
-
     <div class="info-card">
 
         <h2>🤖 AI Camera Detection</h2>
 
-
         <div class="status">
 
             <div class="status-title">
-                🟢 Camera Active
+                🟢 Live AI Detection
             </div>
 
             <p>
-                Your webcam is currently being processed
-                using the trained Artificial Intelligence model.
+                Your webcam continuously captures plant images.
+                The trained AI model analyzes the frames and
+                displays its prediction.
             </p>
 
         </div>
 
-
         <h3>🔍 How it works</h3>
 
         <p>
-            The camera captures the plant leaf and OpenCV
-            processes the video frame. The trained
-            MobileNetV2 model then analyzes the leaf and
-            predicts the possible disease.
+            The browser captures video frames and sends them
+            to Flask. The TensorFlow Lite model analyzes the
+            leaf and predicts the possible disease.
         </p>
-
 
         <h3>🌱 Supported Classes</h3>
 
@@ -272,18 +268,16 @@ body{
             • Healthy
         </p>
 
-
         <div class="tip">
 
             💡 <b>Tip:</b>
 
             <br><br>
 
-            Place the leaf clearly in front of the camera
+            Place the leaf clearly inside the target box
             with good lighting for better prediction accuracy.
 
         </div>
-
 
     </div>
 
@@ -293,11 +287,318 @@ body{
 <div class="footer">
 
     Developed using
-    <b>Python • Flask • TensorFlow • MobileNetV2 • OpenCV</b>
+    <b>Python • Flask • TensorFlow Lite • MobileNetV2 • OpenCV</b>
 
 </div>
 
 
-</body>
+<script>
 
+const video = document.getElementById("video");
+
+const overlayCanvas = document.getElementById("overlayCanvas");
+const ctx = overlayCanvas.getContext("2d");
+
+const statusMessage = document.getElementById("statusMessage");
+
+let stream = null;
+let running = false;
+let bbox = null;
+
+let disease = "Waiting for leaf...";
+let confidence = 0;
+let status = "red";
+
+
+// DRAW THE ORIGINAL STYLE BOX AND STATUS BAR
+
+function drawOverlay() {
+
+    if (!video.videoWidth || !video.videoHeight) return;
+
+    const w = video.videoWidth;
+    const h = video.videoHeight;
+
+    if (overlayCanvas.width !== w || overlayCanvas.height !== h) {
+        overlayCanvas.width = w;
+        overlayCanvas.height = h;
+    }
+
+    ctx.clearRect(0, 0, w, h);
+
+    const color = status === "green" ? "#00ff00" : "#ff0000";
+
+    // Top semi-transparent status bar
+    ctx.fillStyle = "rgba(20,20,20,0.65)";
+    ctx.fillRect(0, 0, w, 75);
+
+    // Disease name
+    ctx.fillStyle = color;
+    ctx.font = "bold 22px Arial";
+
+    ctx.fillText(
+        "Result: " + disease,
+        15,
+        32
+    );
+
+    // Confidence or guidance
+    ctx.font = "bold 17px Arial";
+
+    if (confidence > 0) {
+
+        ctx.fillStyle = "#00ff00";
+
+        ctx.fillText(
+            "Confidence: " + confidence.toFixed(2) + "%",
+            15,
+            60
+        );
+
+    } else {
+
+        ctx.fillStyle = "#cccccc";
+
+        ctx.fillText(
+            "Hold leaf steadily inside target box",
+            15,
+            60
+        );
+    }
+
+    // Use AI-provided bounding box
+    let x1, y1, x2, y2;
+
+    if (bbox) {
+
+        [x1, y1, x2, y2] = bbox;
+
+    } else {
+
+        const boxSize = Math.floor(Math.min(w, h) / 3);
+
+        const cx = Math.floor(w / 2);
+        const cy = Math.floor(h / 2);
+
+        x1 = Math.max(0, cx - boxSize);
+        x2 = Math.min(w, cx + boxSize);
+
+        y1 = Math.max(0, cy - boxSize);
+        y2 = Math.min(h, cy + boxSize);
+    }
+
+    const cornerLen = 25;
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+
+    // Top-left
+    ctx.beginPath();
+    ctx.moveTo(x1, y1 + cornerLen);
+    ctx.lineTo(x1, y1);
+    ctx.lineTo(x1 + cornerLen, y1);
+    ctx.stroke();
+
+    // Top-right
+    ctx.beginPath();
+    ctx.moveTo(x2 - cornerLen, y1);
+    ctx.lineTo(x2, y1);
+    ctx.lineTo(x2, y1 + cornerLen);
+    ctx.stroke();
+
+    // Bottom-left
+    ctx.beginPath();
+    ctx.moveTo(x1, y2 - cornerLen);
+    ctx.lineTo(x1, y2);
+    ctx.lineTo(x1 + cornerLen, y2);
+    ctx.stroke();
+
+    // Bottom-right
+    ctx.beginPath();
+    ctx.moveTo(x2 - cornerLen, y2);
+    ctx.lineTo(x2, y2);
+    ctx.lineTo(x2, y2 - cornerLen);
+    ctx.stroke();
+
+    // Thin connecting outline
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+
+    // PLACE LEAF HERE badge
+    const label = "PLACE LEAF HERE";
+
+    ctx.font = "13px Arial";
+
+    const textWidth = ctx.measureText(label).width;
+
+    const labelX = (x1 + x2) / 2 - textWidth / 2;
+    const labelY = y2 + 28;
+
+    if (labelY < h - 10) {
+
+        ctx.fillStyle = "rgba(0,0,0,0.85)";
+
+        ctx.fillRect(
+            labelX - 8,
+            labelY - 17,
+            textWidth + 16,
+            25
+        );
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+
+        ctx.strokeRect(
+            labelX - 8,
+            labelY - 17,
+            textWidth + 16,
+            25
+        );
+
+        ctx.fillStyle = "white";
+
+        ctx.fillText(label, labelX, labelY);
+    }
+}
+
+
+// SEND VIDEO FRAMES TO FLASK FOR CONTINUOUS AI PREDICTION
+
+async function predictionLoop() {
+
+    while (running) {
+
+        if (video.readyState >= 2) {
+
+            const frameCanvas = document.createElement("canvas");
+
+            frameCanvas.width = video.videoWidth;
+            frameCanvas.height = video.videoHeight;
+
+            const frameContext = frameCanvas.getContext("2d");
+
+            frameContext.drawImage(
+                video,
+                0,
+                0,
+                frameCanvas.width,
+                frameCanvas.height
+            );
+
+            try {
+
+                const blob = await new Promise(resolve => {
+                    frameCanvas.toBlob(resolve, "image/jpeg", 0.7);
+                });
+
+                if (!blob || !running) continue;
+
+                const formData = new FormData();
+
+                formData.append("frame", blob, "camera_frame.jpg");
+
+                const response = await fetch("/camera_frame", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server prediction failed");
+                }
+
+                const result = await response.json();
+
+                disease = result.disease;
+                confidence = result.confidence;
+                status = result.status;
+                bbox = result.bbox;
+
+                drawOverlay();
+
+                statusMessage.textContent =
+                    "AI Detection: " + disease +
+                    (confidence > 0
+                        ? " | Confidence: " + confidence.toFixed(2) + "%"
+                        : " | Position the leaf clearly inside the box.");
+
+            } catch (error) {
+
+                statusMessage.textContent =
+                    "AI connection error: " + error.message;
+            }
+        }
+
+        // Allow the server time to process each frame
+        await new Promise(resolve => setTimeout(resolve, 900));
+    }
+}
+
+
+// START BROWSER CAMERA
+
+async function startCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+
+            throw new Error("Camera access requires HTTPS or localhost.");
+        }
+
+        stream = await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: "environment"
+            },
+
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        await video.play();
+
+        running = true;
+
+        disease = "Waiting for leaf...";
+        confidence = 0;
+        status = "red";
+        bbox = null;
+
+        drawOverlay();
+
+        statusMessage.textContent =
+            "Camera active. Place a leaf inside the target box.";
+
+        predictionLoop();
+
+    } catch (error) {
+
+        statusMessage.textContent =
+            "Camera error: " + error.message;
+    }
+}
+
+
+// START AUTOMATICALLY
+
+startCamera();
+
+
+// CLEAN UP WHEN LEAVING PAGE
+
+window.addEventListener("beforeunload", () => {
+
+    running = false;
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+});
+
+</script>
+
+</body>
 </html>
