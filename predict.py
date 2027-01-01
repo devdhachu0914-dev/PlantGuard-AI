@@ -59,7 +59,7 @@ def predict_frame(frame):
 
     # 2. Convert BGR to RGB and process with Keras model
     rgb_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2RGB)
-    img = cv2.resize(rgb_roi, (224, 224))
+    img = cv2.resize(rgb_roi, (128, 128))
     img = img.astype("float32") / 255.0
     img = np.expand_dims(img, axis=0)
 
@@ -75,7 +75,7 @@ def predict_frame(frame):
 
 
 def predict_disease(img_path):
-    img = image.load_img(img_path, target_size=(224, 224))
+    img = image.load_img(img_path, target_size=(128, 128))
     img_array = image.img_to_array(img) / 255.0
     img_array = np.expand_dims(img_array, axis=0)
 
