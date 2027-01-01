@@ -1,5 +1,9 @@
 import numpy as np
 import cv2
+import tensorflow as tf
+
+tf.config.threading.set_intra_op_parallelism_threads(1)
+tf.config.threading.set_inter_op_parallelism_threads(1)
 
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
